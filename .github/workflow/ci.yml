@@ -1,0 +1,51 @@
+# ci.yml - instructions for GitHub Actions
+# Runs every time I push: first CHECK the code, then DEPLOY (publish) only if the check passed.
+name: Check and publish        # the name you'll see on the Actions tab
+
+on: push                       # WHEN to run: every time I push code
+
+jobs:
+  # ----- JOB 1: CHECK (look for mistakes) -----
+  check:
+    runs-on: ubuntu-latest     # WHERE: a free Linux computer (runner) that GitHub lends us
+    steps:
+      - name: Get my code
+        uses: actions/checkout@v4    # copy my repo onto the runner
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4  # a ready-made action that installs Node.js
+        with:
+          node-version: 20           # which version of Node to install
+
+      - name: Check every JavaScript file for mistakes
+        run: |
+          # find every .js file in the project and check it, one by one
+          # (if any file has a mistake, this step fails and turns red)
+          for file in $(find . -name "*.js" -not -path "./.git/*"); do
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+  # ----- JOB 2: DEPLOY (publish the website) -----
+  deploy:
+    needs: check               # ONLY start if the "check" job passed
+    if: github.ref == 'refs/heads/main'   # only publish from the main branch
+    runs-on: ubuntu-latest
+    permissions:               # allow this job to publish to GitHub Pages
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages       # shows as "github-pages" on the repo page
+      url: ${{ steps.deployment.outputs.page_url }}   # the link to the live site
+    steps:
+      - name: Get my code
+        uses: actions/checkout@v4
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+      - name: Pack up the website files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .              # "." = everything in the repo
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
