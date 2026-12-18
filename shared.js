@@ -468,7 +468,70 @@ function addMic(buttonId, boxId) {
 }
 
 
-// ----- 9. OFFLINE MODE -----
+// ----- 9. CAMERA OR GALLERY (ask which one before opening a photo box) -----
+// Newer phones jump straight to the gallery, so on phones we ask first:
+// "Take a photo" opens the camera, "Choose a saved photo" opens the gallery.
+// On a PC there is no camera choice, so the normal file window opens.
+function setUpPhotoChoice() {
+    const isPhone = window.matchMedia("(pointer: coarse)").matches; // a touch screen
+    if (!isPhone) {
+        return;
+    }
+
+    // make the pop-up once and keep it on the page (hidden)
+    const popup = document.createElement("div");
+    popup.id = "photo-choice";
+    popup.className = "popup-back";
+    popup.innerHTML =
+        '<div class="popup-box neutral">' +
+        '<h3>Add a photo</h3>' +
+        '<button type="button" id="choice-camera">Take a photo</button>' +
+        '<button type="button" id="choice-gallery" class="outline-button">Choose a saved photo</button>' +
+        '<button type="button" id="choice-cancel" class="outline-button">Cancel</button>' +
+        '</div>';
+    document.body.appendChild(popup);
+
+    let waitingBox = null;  // the photo box the person tapped
+    let letItOpen = false;  // true for a moment while we open it ourselves
+
+    function openBox(useCamera) {
+        popup.style.display = "none";
+        if (useCamera) {
+            waitingBox.setAttribute("capture", "environment"); // back camera
+        } else {
+            waitingBox.removeAttribute("capture");              // gallery
+        }
+        letItOpen = true;
+        waitingBox.click(); // open the camera or the gallery
+        letItOpen = false;
+    }
+
+    document.getElementById("choice-camera").addEventListener("click", function() {
+        openBox(true);
+    });
+    document.getElementById("choice-gallery").addEventListener("click", function() {
+        openBox(false);
+    });
+    document.getElementById("choice-cancel").addEventListener("click", function() {
+        popup.style.display = "none";
+    });
+
+    // every photo box on the page (not the backup file box)
+    document.querySelectorAll('input[type="file"][accept^="image"]').forEach(function(box) {
+        box.addEventListener("click", function(event) {
+            if (letItOpen) {
+                return; // we opened it from the pop-up, so let it through
+            }
+            event.preventDefault(); // stop it opening straight away...
+            waitingBox = box;
+            popup.style.display = "flex"; // ...and ask first
+        });
+    });
+}
+setUpPhotoChoice();
+
+
+// ----- 10. OFFLINE MODE -----
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js");
 }

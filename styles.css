@@ -499,6 +499,18 @@ summary::-webkit-details-marker {
   width: 100%;
 }
 
+/* the "Take a photo / Choose a saved photo" pop-up */
+#photo-choice button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+#choice-camera {
+  background-color: #1f4e79;   /* main choice: dark blue like Save */
+  color: white;
+  border: none;
+}
+
 
 /* ----- LIST / BY PROPERTY SWITCH ----- */
 .view-switch button {

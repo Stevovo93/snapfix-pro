@@ -1,7 +1,7 @@
 // sw.js - the "service worker": a helper that keeps a copy of the app on the phone
 // so it still opens with no signal.
 
-const CACHE = "snapfix-pro-v1"; // change the number to force phones to get fresh files
+const CACHE = "snapfix-pro-v2"; // change the number to force phones to get fresh files
 
 // the files to keep a copy of
 const FILES = [
