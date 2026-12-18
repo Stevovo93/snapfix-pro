@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- index.html - the main page: add new equipment and see your list -->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Snap and Fix Pro</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="manifest" href="manifest.json">
+        <meta name="theme-color" content="#1f4e79">
+    </head>
+
+    <body>
+        <h1>SNAP and FIX <span class="pro-badge pro-only">PRO</span></h1>
+        <p>Keep track of the equipment in your properties. Take a photo, save the details, and get reminders when something needs a service.</p>
+        <a href="maintenance.html">Go to maintenance</a>
+
+        <!-- DASHBOARD: a quick summary, filled in by app.js -->
+        <div id="summary" class="pro-only"></div>
+
+        <!-- ADD NEW EQUIPMENT -->
+        <h2>Add equipment</h2>
+        <div>
+            <label for="equipment-name">Equipment name</label>
+            <input id="equipment-name" type="text" placeholder="e.g. Dishwasher">
+        </div>
+        <div>
+            <label for="model-number">Model number</label>
+            <div class="mic-row"> <!-- the box with a Scan button next to it -->
+                <input id="model-number" type="text">
+                <label class="scan-button pro-only" title="Scan the label">
+                    <!-- a "scan" drawing: four corners and a line -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+                    <input id="scan-photo" type="file" accept="image/*" capture="environment" hidden>
+                </label>
+            </div>
+            <small class="hint pro-only">Tip: tap the scan button and take a photo of the label to fill this in.</small>
+        </div>
+        <div>
+            <label for="install-date">Install date</label>
+            <input id="install-date" type="date">
+        </div>
+
+        <!-- LOCATION AND WARRANTY: optional, opens under a button -->
+        <details id="location-details">
+            <summary>+ Location &amp; warranty (optional)</summary>
+            <div class="fold-panel">
+                <div>
+                    <label for="property">Property / address</label>
+                    <input id="property" type="text" list="property-list" placeholder="e.g. 123 Main Street">
+                    <datalist id="property-list"></datalist> <!-- suggests addresses you've used before -->
+                </div>
+                <div class="two-boxes">
+                    <div>
+                        <label for="unit">Unit / apartment</label>
+                        <input id="unit" type="text" placeholder="e.g. 1C">
+                    </div>
+                    <div>
+                        <label for="room">Room</label>
+                        <input id="room" type="text" placeholder="e.g. Kitchen">
+                    </div>
+                </div>
+                <div class="pro-only">
+                    <label for="warranty">Warranty ends</label>
+                    <input id="warranty" type="date">
+                </div>
+            </div>
+        </details>
+
+        <div>
+            <label for="photo">Photo</label>
+            <input id="photo" type="file" accept="image/*">
+            <img id="photo-preview" width="200">
+        </div>
+        <button id="save-button">Snap</button>
+
+        <!-- THE LIST -->
+        <h2>Equipment</h2>
+        <input id="search" type="search" placeholder="Search name, model, address, unit, room...">
+        <div class="two-boxes view-switch pro-only"> <!-- list, or grouped by property -->
+            <button id="view-list" type="button" class="active">List</button>
+            <button id="view-property" type="button">By property</button>
+        </div>
+        <div id="filter-note"></div> <!-- shows when the list is filtered by the dashboard -->
+        <ul id="equipment-list"></ul>
+
+        <!-- BACKUP & RESTORE -->
+        <details id="backup-details" class="pro-only">
+            <summary>Backup &amp; restore</summary>
+            <div class="fold-panel">
+                <p class="hint">Save everything (equipment, services and photos) in one file. Keep it somewhere safe, like Google Drive or an email to yourself. Use it to move to a new phone.</p>
+                <button id="backup-button" type="button">Download backup</button>
+                <label class="file-button">
+                    Restore from a backup file
+                    <input id="restore-file" type="file" accept=".json,application/json" hidden>
+                </label>
+                <p id="backup-status" class="hint"></p>
+            </div>
+        </details>
+
+        <!-- SCAN POP-UP: shows the label reader's guesses -->
+        <div id="scan-popup" class="popup-back">
+            <div class="popup-box neutral">
+                <h3>Scan label</h3>
+                <p id="scan-status"></p>
+                <div id="scan-choices"></div>
+                <button id="scan-cancel" type="button" class="outline-button">Cancel</button>
+            </div>
+        </div>
+
+        <!-- shared.js first (the helpers), then this page's brain -->
+        <script src="shared.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

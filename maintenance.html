@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- maintenance.html - pick equipment, log services, and get help -->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Maintenance - Snap and Fix Pro</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="manifest" href="manifest.json">
+        <meta name="theme-color" content="#1f4e79">
+    </head>
+
+    <body>
+        <h1>Maintenance</h1>
+        <a href="index.html">Back to my equipment</a>
+
+        <!-- PICK THE EQUIPMENT -->
+        <div>
+            <label for="equipment-select">Equipment</label>
+            <select id="equipment-select"></select>
+        </div>
+        <img id="equipment-photo" class="tap-photo" width="200" alt="">
+        <p id="next-due"></p> <!-- yellow tag: next service -->
+        <p id="warranty-tag" class="pro-only"></p> <!-- blue tag: warranty -->
+
+        <!-- EDIT + REPORT -->
+        <button id="open-edit" type="button">✎ Edit this equipment</button>
+        <div id="edit-panel">
+            <div>
+                <label for="edit-name">Equipment name</label>
+                <input id="edit-name" type="text">
+            </div>
+            <div class="two-boxes">
+                <div>
+                    <label for="edit-model">Model number</label>
+                    <div class="mic-row">
+                        <input id="edit-model" type="text">
+                        <label class="scan-button pro-only" title="Scan the label">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+                            <input id="edit-scan-photo" type="file" accept="image/*" capture="environment" hidden>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label for="edit-date">Install date</label>
+                    <input id="edit-date" type="date">
+                </div>
+            </div>
+            <div>
+                <label for="edit-property">Property / address</label>
+                <input id="edit-property" type="text">
+            </div>
+            <div class="two-boxes">
+                <div>
+                    <label for="edit-unit">Unit</label>
+                    <input id="edit-unit" type="text">
+                </div>
+                <div>
+                    <label for="edit-room">Room</label>
+                    <input id="edit-room" type="text">
+                </div>
+            </div>
+            <div class="pro-only">
+                <label for="edit-warranty">Warranty ends</label>
+                <input id="edit-warranty" type="date">
+            </div>
+            <div>
+                <label for="edit-photo">Photo (choose a new one to change it)</label>
+                <img id="edit-photo-preview" width="80" alt="">
+                <input id="edit-photo" type="file" accept="image/*">
+            </div>
+            <label class="replace-check">
+                <input id="replace-check" type="checkbox">
+                <span><b>This is a new unit (replaced)</b><br>
+                <small>Keeps the old one's history under "Replaced units"</small></span>
+            </label>
+            <div class="two-boxes">
+                <button id="save-edit" type="button">Save</button>
+                <button id="delete-equipment" type="button">Delete</button>
+            </div>
+        </div>
+        <a id="report-link" class="pro-only" href="report.html">Report / share / PDF</a>
+
+        <!-- LOG A SERVICE -->
+        <h2 id="service-heading">Log a service</h2>
+        <div class="two-boxes">
+            <div>
+                <label for="service-date">Service date</label>
+                <input id="service-date" type="date">
+            </div>
+            <div>
+                <label for="cost">Cost</label>
+                <input id="cost" type="number" inputmode="decimal" placeholder="0">
+            </div>
+        </div>
+        <div>
+            <label for="service-notes">Service notes</label>
+            <div class="mic-row">
+                <input id="service-notes" type="text" placeholder="What was done?">
+                <button id="mic-notes" class="mic-button" type="button" aria-label="Speak"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            </div>
+        </div>
+        <div>
+            <label for="next-service">Next service due</label>
+            <div class="quick-dates"> <!-- quick buttons: fill in the date for you -->
+                <button type="button" data-months="3">+3 months</button>
+                <button type="button" data-months="6">+6 months</button>
+                <button type="button" data-months="12">+1 year</button>
+            </div>
+            <input id="next-service" type="date">
+        </div>
+
+        <details id="more-details">
+            <summary>+ More details &amp; photos (optional)</summary>
+            <div class="fold-panel">
+                <div>
+                    <label for="service-who">Who did it</label>
+                    <input id="service-who" type="text" list="who-list" placeholder="Company or person">
+                    <datalist id="who-list"></datalist> <!-- suggests people you've used before -->
+                </div>
+                <div>
+                    <label for="service-parts">Parts used</label>
+                    <input id="service-parts" type="text">
+                </div>
+                <div>
+                    <label for="service-extra">Longer notes</label>
+                    <div class="mic-row">
+                        <textarea id="service-extra" rows="4"></textarea>
+                        <button id="mic-extra" class="mic-button" type="button" aria-label="Speak"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                    </div>
+                </div>
+                <!-- SERVICE PHOTOS (Pro): before, after, receipt -->
+                <div class="pro-only">
+                    <label>Photos</label>
+                    <div class="service-photos">
+                        <label class="photo-slot">
+                            <img id="preview-before" alt="">
+                            <span>Before</span>
+                            <input id="photo-before" type="file" accept="image/*" hidden>
+                        </label>
+                        <label class="photo-slot">
+                            <img id="preview-after" alt="">
+                            <span>After</span>
+                            <input id="photo-after" type="file" accept="image/*" hidden>
+                        </label>
+                        <label class="photo-slot">
+                            <img id="preview-receipt" alt="">
+                            <span>Receipt</span>
+                            <input id="photo-receipt" type="file" accept="image/*" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </details>
+        <button id="save-service">Save Service Record</button>
+        <button id="cancel-edit-service">Cancel edit</button>
+
+        <!-- HISTORY -->
+        <h2>Service history</h2>
+        <p id="cost-summary" class="pro-only"></p> <!-- totals, e.g. "4 services · $1,230 total" -->
+        <ul id="service-history"></ul>
+
+        <div id="replaced-area">
+            <h2>Replaced units</h2>
+            <ul id="replaced-list"></ul>
+        </div>
+
+        <!-- HELP -->
+        <h2>Need help?</h2>
+        <div>
+            <label for="problem">What is the problem?</label>
+            <div class="mic-row">
+                <input id="problem" type="text" placeholder="e.g. not draining">
+                <button id="mic-problem" class="mic-button" type="button" aria-label="Speak"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            </div>
+        </div>
+        <div class="two-boxes">
+            <button id="find-videos">Find a fix</button>
+            <button id="find-manual">Find user manual</button>
+        </div>
+
+        <!-- DELETE POP-UP -->
+        <div id="delete-popup" class="popup-back">
+            <div class="popup-box">
+                <h3 id="delete-title">Delete?</h3>
+                <p id="delete-text"></p>
+                <p class="popup-tip">Swapping it for a new one? Tick <b>"This is a new unit"</b> instead to keep its history.</p>
+                <div class="two-boxes">
+                    <button id="cancel-delete" type="button" class="outline-button">Cancel</button>
+                    <button id="confirm-delete" type="button">Delete for good</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCAN POP-UP -->
+        <div id="scan-popup" class="popup-back">
+            <div class="popup-box neutral">
+                <h3>Scan label</h3>
+                <p id="scan-status"></p>
+                <div id="scan-choices"></div>
+                <button id="scan-cancel" type="button" class="outline-button">Cancel</button>
+            </div>
+        </div>
+
+        <script src="shared.js"></script>
+        <script src="maintenance.js"></script>
+    </body>
+</html>

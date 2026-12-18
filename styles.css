@@ -1,0 +1,920 @@
+/* =============================================================
+   styles.css - the LOOKS of every page (colours, sizes, shapes)
+   In CSS, notes go between slash-star and star-slash like this.
+   Each rule = WHO to style { what to change }
+   ============================================================= */
+ 
+/* the whole app: follow the phone's light or dark mode */
+:root {
+  color-scheme: light dark;
+}
+ 
+/* the page itself */
+body {
+  font-family: Arial, sans-serif; /* the font */
+  max-width: 600px;              /* don't stretch too wide on a big PC screen */
+  margin: 0 auto;                /* centre the page */
+  padding: 16px;                 /* space around the edges */
+}
+ 
+/* the headings: blue */
+h1, h2 {
+  color: #3b82c4;
+}
+ 
+/* every row (div): a gap underneath so rows don't touch */
+div {
+  margin-bottom: 14px;
+}
+ 
+/* the labels above the boxes */
+label {
+  display: block;        /* own line, so the box goes underneath */
+  font-weight: bold;     /* bold text */
+  margin-bottom: 4px;    /* small gap above the box */
+}
+ 
+/* the typing boxes and the drop-down */
+input, select, textarea {
+  width: 100%;              /* full width */
+  padding: 12px;            /* roomy inside, easy to tap */
+  font-size: 16px;          /* 16px stops phones zooming in when you tap */
+  box-sizing: border-box;   /* include padding in the width, so it doesn't stick out */
+}
+ 
+/* every button */
+button {
+  padding: 12px 20px;   /* roomy, easy to tap */
+  font-size: 16px;
+  border-radius: 8px;   /* rounded corners */
+}
+ 
+/* the main save buttons: full width and solid blue */
+/* (#name = the element with that id) */
+#save-button, #save-service {
+  width: 100%;
+  background-color: #1f4e79;
+  color: white;
+  border: none;
+}
+ 
+/* the page links, styled as outlined pill buttons */
+a {
+  display: block;             /* full width, like the other buttons */
+  box-sizing: border-box;     /* include the padding in the width */
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 2px solid #3b82c4;  /* the same blue outline as "Edit this equipment" */
+  border-radius: 8px;
+  color: #3b82c4;
+  text-decoration: none;      /* no underline */
+}
+ 
+/* the lists: no space on the left */
+ul {
+  padding: 0;
+}
+ 
+/* each list row, styled as a card */
+li {
+  list-style: none;               /* no bullet dots */
+  padding: 12px;
+  margin-bottom: 10px;            /* gap between cards */
+  border: 1px solid #88888855;    /* faint grey outline */
+  border-radius: 10px;            /* rounded corners */
+}
+ 
+/* photos inside the cards */
+li img {
+  display: block;       /* own line */
+  margin: 8px 0;        /* gap above and below */
+  border-radius: 6px;   /* rounded corners */
+}
+ 
+
+ 
+/* the big yellow Snap button, like a service tag */
+/* (comes after the blue rule above, so it wins: last rule wins) */
+#save-button {
+  background-color: #ffcc1f;            /* safety yellow */
+  color: #1b1d1a;                       /* near-black text */
+  font-size: 22px;
+  font-weight: bold;
+  padding: 18px;
+  border-radius: 12px 28px 28px 12px;   /* corners: top-left, top-right, bottom-right, bottom-left */
+}
+ 
+/* Photo box: dashed outline so it looks like a drop zone */
+/* (only inputs whose type is "file") */
+input[type="file"] {
+  border: 2px dashed #88888888;
+  border-radius: 10px;
+  padding: 14px;
+}
+ 
+/* The "Choose File" button inside it */
+input[type="file"]::file-selector-button {
+  background-color: #1f4e79;  /* blue */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 16px;
+  margin-right: 12px;         /* gap before "No file chosen" */
+  cursor: pointer;            /* hand cursor on PC */
+}
+ 
+/* Help buttons: blue outline, full width */
+#find-videos, #find-manual {
+  width: 100%;
+  background-color: transparent;  /* see-through background */
+  color: #3b82c4;
+  border: 2px solid #3b82c4;
+  margin-bottom: 10px;
+}
+ /* the "Next service due" tag on the maintenance page */
+#next-due {
+  background-color: #ffcc1f;
+  color: #1b1d1a;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 12px 16px;
+  border-radius: 8px 20px 20px 8px;
+}
+ 
+/* hide the tag when there's no date to show */
+#next-due:empty {
+  display: none;
+}
+ 
+/* the "Delete this equipment" button: red, full width */
+#delete-equipment {
+  width: 100%;
+  background-color: #b03a2e;
+  color: white;
+  border: none;
+}
+ 
+  
+/* fold-outs (More details, Location): no box around them any more */
+details {
+  margin-bottom: 14px;
+}
+
+/* the line you tap: made to look like the "Edit this equipment" button */
+summary {
+  list-style: none;              /* hide the little triangle */
+  text-align: center;
+  padding: 12px;
+  border: 2px solid #3b82c4;
+  border-radius: 8px;
+  color: #3b82c4;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;                 /* hide the triangle on older Chrome / Safari too */
+}
+
+/* the box that opens under the button */
+.fold-panel {
+  margin-top: 12px;
+  margin-bottom: 0;
+  padding: 12px;
+  border: 1px solid #88888855;
+  border-radius: 10px;
+}
+
+/* the hidden service details that open when a service card is tapped */
+.service-info {
+  white-space: pre-line;   /* show each detail on its own line */
+  margin: 10px 0 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #88888855;
+}
+ 
+/* service cards can be tapped, so show a hand cursor on PC */
+#service-history li {
+  cursor: pointer;
+}
+ 
+
+ 
+/* the "Cancel edit" button: hidden until you edit a service */
+#cancel-edit-service {
+  display: none;
+  width: 100%;
+  margin-top: 10px;
+  background-color: transparent;
+  color: #3b82c4;
+  border: 2px solid #3b82c4;
+}
+ 
+/* the details text inside an opened service card */
+.service-info p {
+  margin: 0 0 10px 0;
+}
+ 
+/* a box with a mic button next to it */
+.mic-row {
+  display: flex;          /* put them side by side */
+  gap: 8px;               /* small gap between them */
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+ 
+/* the box takes up all the space the button doesn't */
+.mic-row input, .mic-row textarea {
+  flex: 1;
+}
+ 
+/* the mic button: a small yellow tag, like the Snap button */
+.mic-button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 12px 24px 24px 12px;   /* the same tag shape as Snap */
+  background-color: #ffcc1f;            /* safety yellow */
+  color: #1b1d1a;                       /* the microphone drawing uses this colour */
+  display: flex;                        /* centre the microphone in the button */
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;                       /* never squash the button */
+}
+ 
+/* while it's listening: red with a white microphone, so you know it's on */
+.mic-button.listening {
+  background-color: #b03a2e;
+  color: white;
+}
+ 
+
+/* the search box above the equipment list */
+#search {
+  margin-bottom: 12px;
+  border-radius: 20px;   /* rounded, so it looks like a search bar */
+}
+
+/* the old units list: can be tapped to open */
+#replaced-list li {
+  cursor: pointer;
+}
+
+/* the "Edit this equipment" button: blue outline, full width */
+#open-edit {
+  width: 100%;
+  background-color: transparent;
+  color: #3b82c4;
+  border: 2px solid #3b82c4;
+  margin-bottom: 12px;
+}
+
+/* the edit panel: hidden until opened, then a card */
+#edit-panel {
+  display: none;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #88888855;
+  border-radius: 10px;
+}
+
+/* two boxes (or buttons) side by side */
+.two-boxes {
+  display: flex;
+  gap: 8px;
+}
+.two-boxes > * {
+  flex: 1;          /* share the space equally */
+  margin-bottom: 0;
+}
+
+/* the small current photo in the edit panel */
+#edit-photo-preview {
+  display: block;
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+
+/* the "This is a new unit" tick box row */
+.replace-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: normal;
+  background-color: #88888822;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.replace-check input {
+  width: 22px;      /* undo the full width that other boxes get */
+  height: 22px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.replace-check small {
+  opacity: 0.7;
+}
+
+/* Save (blue) and Delete (red) in the edit panel */
+#save-edit {
+  background-color: #1f4e79;
+  color: white;
+  border: none;
+}
+#delete-equipment {
+  background-color: #b03a2e;
+  color: white;
+  border: none;
+}
+
+
+/* the pop-ups (delete, scan): a dark see-through layer over the whole screen */
+.popup-back {
+  display: none;               /* hidden until needed */
+  position: fixed;             /* stays put, covering the screen */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);  /* black, 70% see-through */
+  align-items: center;         /* box in the middle */
+  justify-content: center;
+  padding: 20px;
+  margin: 0;
+}
+
+/* the box inside the pop-up */
+.popup-box {
+  background-color: Canvas;    /* the page's own background colour (dark or light) */
+  border: 2px solid #b03a2e;
+  border-radius: 14px;
+  padding: 18px;
+  max-width: 400px;
+  width: 100%;
+  margin: 0;
+}
+.popup-box h3 {
+  margin-top: 0;
+}
+.popup-tip {
+  background-color: #88888822;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.outline-button, #cancel-delete {
+  background-color: transparent;
+  color: #3b82c4;
+  border: 2px solid #3b82c4;
+}
+#confirm-delete {
+  background-color: #b03a2e;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+
+/* =============================================================
+   PRO ADDITIONS
+   ============================================================= */
+
+/* the free version hides everything marked "pro-only" */
+.is-free .pro-only {
+  display: none !important;
+}
+
+/* the little PRO badge next to the title */
+.pro-badge {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 14px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: #ffcc1f;
+  color: #1b1d1a;
+}
+
+/* small grey help text */
+.hint {
+  display: block;
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.empty {
+  opacity: 0.7;
+  text-align: center;
+  padding: 12px;
+}
+
+/* hide photo previews until there's a photo */
+#photo-preview:not([src]), #edit-photo-preview:not([src]) {
+  display: none;
+}
+#photo-preview {
+  margin-top: 8px;
+  border-radius: 6px;
+}
+
+
+/* ----- DASHBOARD TILES ----- */
+#summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;   /* 3 tiles per row */
+  gap: 8px;
+}
+#summary:empty {
+  display: none;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  margin: 0;
+  border: 1px solid #88888855;
+  border-radius: 10px;
+  background-color: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tile b {
+  font-size: 22px;
+}
+.tile.wide {
+  grid-column: span 2;     /* this tile is 2 tiles wide */
+}
+.tile:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.tile.red {
+  background-color: #b03a2e;
+  border-color: #b03a2e;
+  color: white;
+}
+.tile.yellow {
+  background-color: #ffcc1f;
+  border-color: #ffcc1f;
+  color: #1b1d1a;
+}
+.tile.active {
+  outline: 3px solid #3b82c4;
+}
+
+
+/* ----- SCAN LABEL BUTTON (next to the model number) ----- */
+.scan-button {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border-radius: 12px 24px 24px 12px;
+  background-color: #1f4e79;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.scan-choice {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  background-color: #ffcc1f;
+  color: #1b1d1a;
+  border: none;
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 18px;
+}
+.popup-box.neutral {
+  border-color: #3b82c4;
+}
+#scan-cancel {
+  width: 100%;
+}
+
+
+/* ----- LIST / BY PROPERTY SWITCH ----- */
+.view-switch button {
+  background-color: transparent;
+  color: #3b82c4;
+  border: 2px solid #3b82c4;
+  padding: 8px;
+}
+.view-switch button.active {
+  background-color: #1f4e79;
+  border-color: #1f4e79;
+  color: white;
+}
+#filter-note {
+  font-size: 14px;
+}
+#filter-note:empty {
+  display: none;
+}
+.link-button {
+  background: none;
+  border: none;
+  color: #3b82c4;
+  text-decoration: underline;
+  padding: 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+/* ----- EQUIPMENT CARDS ----- */
+.equipment-card {
+  display: flex;           /* photo on the left, words on the right */
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+}
+.equipment-card .card-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;       /* fill the square without stretching */
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.card-thumb.no-photo {
+  background-color: #88888833;
+}
+.card-body {
+  flex: 1;
+  margin: 0;
+  min-width: 0;            /* lets long words wrap instead of overflowing */
+}
+.card-title {
+  font-weight: bold;
+  font-size: 17px;
+  margin: 0 0 2px 0;
+}
+.card-sub {
+  display: block;
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0 0;
+}
+.chip {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background-color: #3b82c433;
+}
+.chip.red {
+  background-color: #b03a2e;
+  color: white;
+}
+.chip.yellow {
+  background-color: #ffcc1f;
+  color: #1b1d1a;
+}
+.chip.grey {
+  background-color: #88888855;
+}
+
+/* the property headings in "By property" view */
+.group-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  padding: 14px 2px 4px 2px;
+  margin: 0;
+  font-weight: bold;
+  color: #3b82c4;
+}
+.small-link {
+  display: inline-block;
+  padding: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+
+/* ----- MAINTENANCE PAGE: TOP ----- */
+#equipment-photo {
+  border-radius: 8px;
+  cursor: pointer;
+}
+#next-due.overdue {
+  background-color: #b03a2e;
+  color: white;
+}
+#warranty-tag {
+  background-color: #3b82c4;
+  color: white;
+  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 8px 20px 20px 8px;
+}
+#warranty-tag:empty {
+  display: none;
+}
+
+/* quick "+3 months" buttons for the next service date */
+.quick-dates {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.quick-dates button {
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 14px;
+  background-color: transparent;
+  color: #3b82c4;
+  border: 1px solid #3b82c4;
+}
+
+
+/* ----- SERVICE PHOTOS: the three slots ----- */
+.service-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.photo-slot {
+  position: relative;
+  height: 90px;
+  margin: 0;
+  border: 2px dashed #88888888;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  font-weight: normal;
+}
+.photo-slot img {
+  display: none;
+}
+.photo-slot.has-photo img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+.photo-slot span {
+  position: relative;      /* stays on top of the photo */
+  background-color: #000000aa;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+
+/* ----- SERVICE CARDS ----- */
+#cost-summary {
+  font-weight: bold;
+  opacity: 0.85;
+}
+#cost-summary:empty {
+  display: none;
+}
+.service-card {
+  cursor: pointer;
+}
+.service-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+}
+.edit-service, .delete-service {
+  color: white;
+  border: none;
+  padding: 10px;
+}
+.edit-service {
+  background-color: #1f4e79;
+}
+.delete-service {
+  background-color: #b03a2e;
+}
+.photo-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.photo-row figure {
+  margin: 0;
+}
+.photo-row img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin: 0;
+}
+.photo-row figcaption {
+  font-size: 12px;
+  text-align: center;
+}
+.old-photo {
+  width: 120px;
+}
+
+
+/* ----- BIG PHOTO VIEWER ----- */
+#photo-viewer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.92);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  margin: 0;
+  z-index: 10;
+}
+#photo-viewer img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 8px;
+}
+#photo-viewer p {
+  color: white;
+  opacity: 0.7;
+}
+
+
+/* ----- BACKUP ----- */
+#backup-button {
+  width: 100%;
+  background-color: #1f4e79;
+  color: white;
+  border: none;
+  margin-bottom: 10px;
+}
+.file-button {
+  text-align: center;
+  padding: 12px;
+  border: 2px solid #3b82c4;
+  border-radius: 8px;
+  color: #3b82c4;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+
+/* ----- REPORT PAGE ----- */
+.report-actions button {
+  background-color: #1f4e79;
+  color: white;
+  border: none;
+}
+#share-button {
+  background-color: #ffcc1f;
+  color: #1b1d1a;
+  font-weight: bold;
+}
+.report-header {
+  border-bottom: 3px solid #ffcc1f;
+  padding-bottom: 8px;
+}
+.report-header h1 {
+  margin: 4px 0;
+}
+.report-brand {
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 13px;
+  margin: 0;
+}
+.report-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 8px;
+}
+.report-summary .tile {
+  cursor: default;
+}
+.report-item {
+  border: 1px solid #88888866;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 16px;
+  break-inside: avoid-page;    /* try not to split one item over two pages */
+}
+.report-item h2 {
+  margin: 0 0 8px 0;
+}
+.report-item h3 {
+  font-size: 15px;
+  margin: 14px 0 6px 0;
+}
+.report-item-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.report-photo {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.facts {
+  flex: 1;
+  margin: 0;
+}
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  padding: 3px 0;
+  margin: 0;
+  border-bottom: 1px solid #88888833;
+}
+.service-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.service-table th {
+  text-align: left;
+  border-bottom: 2px solid #88888888;
+  padding: 4px;
+}
+.service-table td {
+  border-bottom: 1px solid #88888844;
+  padding: 5px 4px;
+  vertical-align: top;
+}
+.service-table small {
+  display: block;
+  opacity: 0.75;
+}
+.service-table .total-row td {
+  font-weight: bold;
+  border-bottom: none;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.right {
+  text-align: right;
+}
+.report-photos {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 0 0;
+}
+.report-photos figure {
+  margin: 0;
+}
+.report-photos img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.report-photos figcaption {
+  font-size: 10px;
+  text-align: center;
+}
+
+/* when printing / saving as PDF: plain white paper, no buttons */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    max-width: none;
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+  h1, h2 {
+    color: #1f4e79;
+  }
+}

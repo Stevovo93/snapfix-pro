@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- report.html - a clean report you can save as PDF, print or share -->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Maintenance report - Snap and Fix Pro</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="manifest" href="manifest.json">
+        <meta name="theme-color" content="#1f4e79">
+    </head>
+
+    <body class="report-page">
+        <!-- the buttons (these don't get printed) -->
+        <div class="no-print report-actions">
+            <a id="report-back" href="index.html">Back</a>
+            <div class="two-boxes">
+                <button id="pdf-button" type="button">Save as PDF / Print</button>
+                <button id="share-button" type="button">Share</button>
+            </div>
+            <p class="hint">To get a PDF: tap "Save as PDF / Print", then pick <b>Save as PDF</b> as the printer.</p>
+        </div>
+
+        <!-- the report itself (report.js fills this in) -->
+        <div id="report"></div>
+
+        <script src="shared.js"></script>
+        <script src="report.js"></script>
+    </body>
+</html>
