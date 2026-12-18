@@ -1,6 +1,6 @@
 {
   "name": "Snap and Fix Pro",
-  "short_name": "S&F Pro",
+  "short_name": "Snap&Fix Pro",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
